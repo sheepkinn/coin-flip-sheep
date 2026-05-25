@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>hajimi 财富硬币</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar" aria-label="顶部信息">
+        <div class="identity">
+          <span class="identity-mark">H</span>
+          <span>hajimi</span>
+        </div>
+
+        <section class="forbes-panel" aria-label="Forbes 排行榜">
+          <div class="forbes-head">
+            <div>
+              <p class="eyebrow">Forbes Real-Time</p>
+              <h2>富豪榜</h2>
+            </div>
+            <button id="toggleForbes" class="ghost-button" type="button" aria-expanded="false">Top 100</button>
+          </div>
+          <p id="myRankSummary" class="rank-summary">正在校准 hajimi 的排名...</p>
+          <ol id="forbesList" class="forbes-list"></ol>
+          <p id="forbesStamp" class="data-stamp">读取中</p>
+        </section>
+      </header>
+
+      <section class="wealth-grid" aria-label="财富计算器">
+        <article class="money-side simple-side">
+          <p class="eyebrow">单利账户</p>
+          <h1 id="simpleAmount">¥500,000</h1>
+          <div id="simpleFormulaLog" class="inline-formula-log" hidden></div>
+          <div class="side-meta">
+            <span>本金 ¥500,000</span>
+            <span>年化 30%</span>
+          </div>
+        </article>
+
+        <section class="coin-stage" aria-label="硬币控制台">
+          <button id="coinButton" class="coin-button" type="button" aria-label="点击硬币">
+            <span class="coin-face">¥</span>
+          </button>
+
+          <div class="counter-panel">
+            <span class="counter-label">点击次数</span>
+            <strong id="clickCount">0</strong>
+            <span id="yearLabel">第 0 年</span>
+          </div>
+
+          <div id="winnerBanner" class="winner-banner">单利更多</div>
+
+          <div class="auto-row">
+            <button id="autoButton" class="primary-button" type="button">自动点击</button>
+            <span id="autoStatus">10s / 次</span>
+          </div>
+
+          <button id="formulaButton" class="ghost-button formula-button" type="button">显示公式</button>
+          <button id="resetAllButton" class="ghost-button reset-button" type="button">全部复原</button>
+
+          <div class="highest-panel">
+            <span>最高资产</span>
+            <strong id="highestAmount">¥500,000</strong>
+          </div>
+        </section>
+
+        <article class="money-side compound-side">
+          <p class="eyebrow">复利账户</p>
+          <h1 id="compoundAmount">¥100,000</h1>
+          <div id="compoundFormulaLog" class="inline-formula-log" hidden></div>
+          <div class="side-meta">
+            <span>本金 ¥100,000</span>
+            <span>年化 30%</span>
+          </div>
+        </article>
+      </section>
+
+      <section id="milestoneRail" class="milestone-rail" aria-live="polite"></section>
+    </main>
+
+    <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+    <div id="forbesModal" class="modal-backdrop" hidden>
+      <section class="modal forbes-modal" role="dialog" aria-modal="true" aria-labelledby="forbesModalTitle">
+        <div class="modal-top">
+          <div>
+            <p class="eyebrow">Forbes Real-Time</p>
+            <h2 id="forbesModalTitle">前 100 名</h2>
+          </div>
+          <button id="closeForbes" class="icon-button" type="button" aria-label="关闭排行榜">×</button>
+        </div>
+        <p id="modalRankSummary" class="rank-summary"></p>
+        <div class="ranking-scroll">
+          <ol id="forbesFullList" class="forbes-list expanded"></ol>
+        </div>
+      </section>
+    </div>
+
+    <div id="purchaseModal" class="modal-backdrop purchase-backdrop" hidden>
+      <section class="modal purchase-modal" role="dialog" aria-modal="true" aria-labelledby="purchaseTitle">
+        <p class="eyebrow">UNLOCKED</p>
+        <h2 id="purchaseTitle">可以买下新物品了</h2>
+        <strong id="purchaseItem"></strong>
+        <span id="purchasePrice"></span>
+      </section>
+    </div>
+
+    <div id="spaceModal" class="modal-backdrop space-backdrop" hidden>
+      <section class="modal space-modal" role="dialog" aria-modal="true" aria-labelledby="spaceTitle">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/3/34/Elon_Musk_Royal_Society_%28crop2%29.jpg"
+          alt="Elon Musk"
+        >
+        <div>
+          <p class="eyebrow">TOP 3 INVITATION</p>
+          <h2 id="spaceTitle">马斯克的太空邀约</h2>
+          <p>hajimi，前三名席位已经就绪。下一站：绕地球一圈，然后回来继续点硬币。</p>
+          <button id="closeSpace" class="primary-button" type="button">接受邀约</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="gpuModal" class="modal-backdrop gpu-backdrop" hidden>
+      <section class="modal gpu-modal" role="dialog" aria-modal="true" aria-labelledby="gpuTitle">
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Jensen%20Huang%20%28cropped%29%20%282024%29.jpg"
+          alt="Jensen Huang"
+        >
+        <div>
+          <p class="eyebrow">TOP 10 GIFT</p>
+          <h2 id="gpuTitle">黄仁勋赠送 H200 显卡</h2>
+          <p>hajimi 已经杀进前十，NVIDIA 机房的大门为你打开。</p>
+          <button id="closeGpu" class="primary-button" type="button">收下显卡</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="dealModal" class="modal-backdrop deal-backdrop" hidden>
+      <section class="modal deal-modal" role="dialog" aria-modal="true" aria-labelledby="dealTitle">
+        <div class="cert-badge">地球官方认证</div>
+        <p class="eyebrow gold-text">WORLD NO.1 ONLY</p>
+        <h2 id="dealTitle">世界首富专属计划</h2>
+        <div class="deal-copy">
+          <strong>年化 300%</strong>
+          <span>绝对保本</span>
+          <span>三个月超越全世界</span>
+        </div>
+        <div class="countdown-box">
+          <span>倒计时</span>
+          <strong id="dealCountdown">03:00</strong>
+        </div>
+        <button id="allInButton" class="all-in-button" type="button">全部投入</button>
+      </section>
+    </div>
+
+    <div id="loadingModal" class="modal-backdrop" hidden>
+      <section class="modal loading-modal" role="dialog" aria-modal="true" aria-label="处理中">
+        <div class="loader"></div>
+        <strong>资产迁移中</strong>
+      </section>
+    </div>
+
+    <div id="warningModal" class="modal-backdrop warning-backdrop" hidden>
+      <section class="modal warning-modal" role="dialog" aria-modal="true" aria-labelledby="warningTitle">
+        <p class="eyebrow">RED ALERT</p>
+        <h2 id="warningTitle">您的资产余额为1元！</h2>
+        <button id="restartButton" class="danger-button" type="button">重新开始</button>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
